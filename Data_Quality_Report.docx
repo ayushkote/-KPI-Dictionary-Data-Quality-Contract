@@ -1,0 +1,15 @@
+quality_report = pd.DataFrame({
+    "Column": df.columns,
+    "Data Type": df.dtypes.astype(str).values,
+    "Missing Values": df.isnull().sum().values,
+    "Completeness (%)":
+        (df.notnull().mean() * 100).round(2).values,
+    "Unique Values": df.nunique().values
+})
+
+print(quality_report)
+
+quality_report.to_excel(
+    "../output/Data_Quality_Report.xlsx",
+    index=False
+)

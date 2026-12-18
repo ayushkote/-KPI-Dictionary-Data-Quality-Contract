@@ -1,0 +1,43 @@
+kpis = [
+    ["Total Revenue", "SUM(sales_amount)",
+     "Order line", "Sales Manager", "Daily"],
+
+    ["Total Orders", "COUNT(DISTINCT order_id)",
+     "Order", "Operations Manager", "Daily"],
+
+    ["Average Order Value", "Revenue / Total Orders",
+     "Order", "Sales Manager", "Daily"],
+
+    ["Total Quantity Sold", "SUM(quantity)",
+     "Order line", "Inventory Manager", "Daily"],
+
+    ["Total Customers", "COUNT(DISTINCT customer_id)",
+     "Customer", "Marketing Manager", "Weekly"],
+
+    ["Average Selling Price", "Revenue / Quantity",
+     "Order line", "Sales Manager", "Daily"],
+
+    ["Cancelled Orders", "COUNT(cancelled order_id)",
+     "Order", "Operations Manager", "Daily"],
+
+    ["Return Rate", "Returned Orders / Total Orders * 100",
+     "Order", "Operations Manager", "Monthly"]
+]
+
+kpi_df = pd.DataFrame(
+    kpis,
+    columns=[
+        "KPI Name",
+        "Formula",
+        "Grain",
+        "Owner",
+        "Refresh Cadence"
+    ]
+)
+
+kpi_df.to_excel(
+    "../output/KPI_Dictionary.xlsx",
+    index=False
+)
+
+print("KPI Dictionary created successfully!")
